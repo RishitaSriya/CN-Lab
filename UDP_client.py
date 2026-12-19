@@ -1,21 +1,27 @@
 import socket
-HOST = "127.0.0.1"
-PORT = 5001
 
-client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+# Create UDP socket
+client_socket = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_DGRAM
+)
+
+# Server address
+server_address = ('127.0.0.1', 12345)
 
 print("UDP Client Started")
 
 while True:
-    message = input("Enter message: ")
-
-    client.sendto(message.encode(), (HOST, PORT))
-
-    data, server_address = client.recvfrom(1024)
-
-    print("Server:", data.decode())
+    message = input("Enter message (exit to quit): ")
 
     if message.lower() == "exit":
         break
 
-client.close()
+    # Send message to server
+    client_socket.sendto(message.encode(), server_address)
+
+    # Receive server response
+    response, server = client_socket.recvfrom(1024)
+    print("Server Response:", response.decode())
+
+client_socket.close()
